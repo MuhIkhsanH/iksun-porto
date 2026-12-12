@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muhammad Ikhsan Hidayat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            impact: ['Anton', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            canvas: '#EBEBEB',
+            surface: '#E0E0E0',
+            ink: '#0A0A0A',
+            muted: '#404040',
+            accent: '#E11D48',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #EBEBEB;
+      color: #0A0A0A;
+      overflow-x: hidden;
+    }
+
+    .scroll-slide-left {
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .project-media img,
+    .project-media svg {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover .project-media img,
+    .project-card:hover .project-media svg {
+      transform: scale(1.04);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinSlow 6s linear infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ink selection:text-canvas">
+
+  <!-- Navbar Hitam: Kiri Nama, Tengah Skill Porto Kontak, Kanan Tombol Musik Bunder -->
+  <header class="sticky top-0 z-50 bg-[#050505] text-white border-b border-neutral-800">
+    <div class="w-full px-6 sm:px-10 h-16 flex items-center justify-between relative">
+      
+      <!-- Bagian Paling Kiri: Nama -->
+      <div class="z-10">
+        <a href="#" class="font-impact text-base sm:text-xl tracking-wider uppercase text-white flex items-center gap-2.5 hover:text-neutral-300 transition-colors">
+          <span class="inline-block w-2.5 h-2.5 bg-white"></span>
+          <span>Muhammad Ikhsan Hidayat</span>
+        </a>
+      </div>
+
+      <!-- Bagian Tengah: Skill, Porto, Kontak -->
+      <nav id="main-nav" class="hidden md:flex items-center gap-4 font-sans text-sm font-semibold absolute left-1/2 -translate-x-1/2">
+        <a href="#skill" data-nav="skill" class="nav-link px-5 py-1.5 rounded-full text-neutral-400 hover:text-white transition-all">
+          Skill
+        </a>
+        <a href="#porto" data-nav="porto" class="nav-link px-5 py-1.5 rounded-full bg-white text-black font-bold transition-all">
+          Porto
+        </a>
+        <a href="#kontak" data-nav="kontak" class="nav-link px-5 py-1.5 rounded-full text-neutral-400 hover:text-white transition-all">
+          Kontak
+        </a>
+      </nav>
+
+      <!-- Bagian Paling Kanan: Tombol Musik Bunder (musik_off.png / musik_on.png) -->
+      <div class="z-10 flex items-center gap-3">
+        <button 
+          id="music-toggle" 
+          type="button"
+          title="Putar / Hentikan Musik"
+          class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center bg-[#050505] ring-2 ring-neutral-700 hover:ring-white transition-all focus:outline-none cursor-pointer"
+        >
+          <img 
+            id="music-icon" 
+            src="musik_off.png" 
+            alt="Status Musik" 
+            class="w-full h-full object-cover rounded-full scale-[1.06]"
+          >
+        </button>
+        <audio id="bg-music" src="musik.mp3" loop preload="auto"></audio>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="border-b-2 border-ink overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <!-- Kolom Kiri: Ellen Clean Loop disesuaikan dengan ukuran iksun.png -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div id="hero-photo-box" class="scroll-slide-left w-full max-w-[380px]">
+            <canvas id="ellenCanvas" class="w-full h-auto block"></canvas>
+            <video id="ellenVideo" src="ellen-smooth.mp4" autoplay loop muted playsinline class="hidden"></video>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Nama & Perkenalan -->
+        <div class="lg:col-span-7">
+          <h1 class="font-impact text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.05] tracking-tight text-ink">
+            Muhammad Ikhsan Hidayat
+          </h1>
+
+          <p class="mt-6 font-impact text-lg sm:text-xl lg:text-[1.45rem] leading-[1.3] tracking-wide text-ink max-w-2xl">
+            Perkenalkan Saya Muhammad Ikhsan Hidayat &mdash; lorem iksun dolor sit jamet
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4 font-mono text-xs font-bold uppercase tracking-wider">
+            <a href="#porto" class="px-6 py-3.5 bg-ink text-canvas hover:bg-accent transition-colors">
+              Lihat Portofolio &darr;
+            </a>
+            <a href="#skill" class="px-6 py-3.5 border-2 border-ink text-ink hover:bg-ink hover:text-canvas transition-colors">
+              Daftar Skill
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Section -->
+  <section id="skill" class="border-b-2 border-ink bg-surface scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-2">01 &mdash; KOMPETENSI</p>
+          <h2 class="font-impact text-4xl sm:text-5xl uppercase tracking-tight text-ink">Skill &amp; Stack</h2>
+        </div>
+
+        <div class="lg:col-span-8 divide-y-2 divide-ink border-t-2 border-b-2 border-ink">
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-baseline">
+            <span class="sm:col-span-4 font-mono text-xs font-bold uppercase tracking-wider text-muted">Web &amp; Backend</span>
+            <p class="sm:col-span-8 text-base text-ink font-bold">
+              Node.js, Express, Python Flask, MongoDB, WebSockets, REST API, HTML5, Tailwind CSS
+            </p>
+          </div>
+
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-baseline">
+            <span class="sm:col-span-4 font-mono text-xs font-bold uppercase tracking-wider text-muted">Data &amp; Vision</span>
+            <p class="sm:col-span-8 text-base text-ink font-bold">
+              Python, Convolutional Neural Networks (CNN), Naive Bayes, MediaPipe, K-Means
+            </p>
+          </div>
+
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-baseline">
+            <span class="sm:col-span-4 font-mono text-xs font-bold uppercase tracking-wider text-muted">Systems &amp; Low-Level</span>
+            <p class="sm:col-span-8 text-base text-ink font-bold">
+              Freestanding C, 32-bit x86 NASM Assembly, Linux Mint / Xfce, Bash Automation
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="porto" class="border-b-2 border-ink scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+        <div>
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-2">02 &mdash; ARSIP KARYA</p>
+          <h2 class="font-impact text-4xl sm:text-6xl uppercase tracking-tight text-ink">Portofolio Proyek</h2>
+        </div>
+        <p class="font-mono text-xs font-bold text-muted uppercase">2025 &mdash; 2026</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Project 1 -->
+        <article class="project-card group border-2 border-ink bg-canvas flex flex-col">
+          <div class="project-media aspect-[16/10] bg-ink overflow-hidden border-b-2 border-ink relative">
+            <svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="400" fill="#0A0A0A"/>
+              <rect x="24" y="24" width="592" height="352" fill="none" stroke="#333333" stroke-width="2"/>
+              <line x1="24" y1="56" x2="616" y2="56" stroke="#333333" stroke-width="2"/>
+              <circle cx="44" cy="40" r="4" fill="#E11D48"/>
+              <circle cx="58" cy="40" r="4" fill="#666666"/>
+              <circle cx="72" cy="40" r="4" fill="#666666"/>
+              <text x="96" y="44" fill="#A3A3A3" font-family="monospace" font-size="12">iksunOS — 32-bit Protected Mode Kernel</text>
+              <text x="44" y="96" fill="#EBEBEB" font-family="monospace" font-size="14">[BOOT] Loading GDT &amp; IDT descriptors... OK</text>
+              <text x="44" y="124" fill="#EBEBEB" font-family="monospace" font-size="14">[MEM ] Physical memory manager initialized</text>
+              <text x="44" y="152" fill="#E11D48" font-family="monospace" font-size="14">[KERN] Entering freestanding C kernel_main()</text>
+              <text x="44" y="196" fill="#A3A3A3" font-family="monospace" font-size="13">iksun@baremetal:~$ neofetch</text>
+              <rect x="44" y="216" width="120" height="110" fill="none" stroke="#E11D48" stroke-width="2"/>
+              <text x="66" y="276" fill="#EBEBEB" font-family="monospace" font-size="16" font-weight="bold">iksunOS</text>
+              <text x="190" y="236" fill="#EBEBEB" font-family="monospace" font-size="13">ARCH   : x86 32-bit</text>
+              <text x="190" y="262" fill="#EBEBEB" font-family="monospace" font-size="13">BOOT   : NASM Assembly</text>
+              <text x="190" y="288" fill="#EBEBEB" font-family="monospace" font-size="13">KERNEL : Freestanding C</text>
+              <text x="190" y="314" fill="#E11D48" font-family="monospace" font-size="13">STATUS : Bare-Metal Verified</text>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-muted mb-3">
+                <span class="text-accent uppercase">01 &mdash; SYSTEMS</span>
+                <span>C &bull; NASM X86</span>
+              </div>
+              <h3 class="font-impact text-3xl uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+                iksunOS — 32-bit Bare-Metal OS
+              </h3>
+              <p class="mt-3 text-sm text-muted font-medium leading-relaxed">
+                Sistem operasi x86 32-bit yang dibangun dari nol dengan bootloader NASM Assembly, manajemen memori fisik, interrupt table, serta utilitas shell mandiri.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card group border-2 border-ink bg-canvas flex flex-col">
+          <div class="project-media aspect-[16/10] bg-surface overflow-hidden border-b-2 border-ink relative">
+            <svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="400" fill="#E0E0E0"/>
+              <line x1="160" y1="130" x2="320" y2="200" stroke="#0A0A0A" stroke-width="2"/>
+              <line x1="480" y1="120" x2="320" y2="200" stroke="#0A0A0A" stroke-width="2"/>
+              <line x1="190" y1="290" x2="320" y2="200" stroke="#0A0A0A" stroke-width="2"/>
+              <line x1="460" y1="285" x2="320" y2="200" stroke="#E11D48" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <line x1="160" y1="130" x2="480" y2="120" stroke="#666666" stroke-width="1.5"/>
+              <rect x="255" y="165" width="130" height="70" fill="#0A0A0A"/>
+              <text x="320" y="196" text-anchor="middle" fill="#EBEBEB" font-family="monospace" font-size="13" font-weight="bold">NODE #01</text>
+              <text x="320" y="216" text-anchor="middle" fill="#E11D48" font-family="monospace" font-size="11">PoW Mining</text>
+              <rect x="105" y="100" width="110" height="54" fill="#EBEBEB" stroke="#0A0A0A" stroke-width="2"/>
+              <text x="160" y="131" text-anchor="middle" fill="#0A0A0A" font-family="monospace" font-size="12" font-weight="bold">PEER A</text>
+              <rect x="425" y="92" width="110" height="54" fill="#EBEBEB" stroke="#0A0A0A" stroke-width="2"/>
+              <text x="480" y="123" text-anchor="middle" fill="#0A0A0A" font-family="monospace" font-size="12" font-weight="bold">PEER B</text>
+              <rect x="135" y="262" width="110" height="54" fill="#EBEBEB" stroke="#0A0A0A" stroke-width="2"/>
+              <text x="190" y="293" text-anchor="middle" fill="#0A0A0A" font-family="monospace" font-size="12" font-weight="bold">MEMPOOL</text>
+              <rect x="405" y="258" width="110" height="54" fill="#E11D48"/>
+              <text x="460" y="289" text-anchor="middle" fill="#EBEBEB" font-family="monospace" font-size="12" font-weight="bold">WALLET</text>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-muted mb-3">
+                <span class="text-accent uppercase">02 &mdash; DISTRIBUTED</span>
+                <span>NODE.JS &bull; CRYPTOGRAPHY</span>
+              </div>
+              <h3 class="font-impact text-3xl uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+                P2P Blockchain &amp; PoW Simulator
+              </h3>
+              <p class="mt-3 text-sm text-muted font-medium leading-relaxed">
+                Simulator jaringan cryptocurrency peer-to-peer lengkap dengan pembuatan wallet berbasis seed-phrase, transaksi mempool, dan penyesuaian difficulty otomatis.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card group border-2 border-ink bg-canvas flex flex-col">
+          <div class="project-media aspect-[16/10] bg-surface overflow-hidden border-b-2 border-ink relative">
+            <svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="400" fill="#EBEBEB"/>
+              <rect x="75" y="85" width="210" height="230" fill="#E0E0E0" stroke="#0A0A0A" stroke-width="2"/>
+              <rect x="75" y="85" width="210" height="32" fill="#0A0A0A"/>
+              <text x="90" y="105" fill="#EBEBEB" font-family="monospace" font-size="11">DESKTOP - 192.168.1.4</text>
+              <rect x="100" y="140" width="160" height="95" fill="#EBEBEB" stroke="#0A0A0A" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="180" y="192" text-anchor="middle" fill="#0A0A0A" font-family="monospace" font-size="12" font-weight="bold">CLIPBOARD SYNC</text>
+              <rect x="100" y="252" width="160" height="36" fill="#E11D48"/>
+              <text x="180" y="274" text-anchor="middle" fill="#EBEBEB" font-family="monospace" font-size="11" font-weight="bold">WS STREAMING &rarr;</text>
+              <rect x="355" y="105" width="210" height="190" fill="#0A0A0A"/>
+              <rect x="415" y="135" width="90" height="90" fill="#EBEBEB"/>
+              <rect x="427" y="147" width="24" height="24" fill="#0A0A0A"/>
+              <rect x="469" y="147" width="24" height="24" fill="#0A0A0A"/>
+              <rect x="427" y="189" width="24" height="24" fill="#0A0A0A"/>
+              <rect x="465" y="185" width="28" height="28" fill="#E11D48"/>
+              <text x="460" y="256" text-anchor="middle" fill="#EBEBEB" font-family="monospace" font-size="11">SCAN QR PAIRING</text>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-muted mb-3">
+                <span class="text-accent uppercase">03 &mdash; WEB UTILITY</span>
+                <span>EXPRESS &bull; WEBSOCKETS</span>
+              </div>
+              <h3 class="font-impact text-3xl uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+                Local Network Instant Transfer
+              </h3>
+              <p class="mt-3 text-sm text-muted font-medium leading-relaxed">
+                Aplikasi transfer berkas dan teks lintas perangkat secara instan melalui jaringan lokal dengan pairing QR Code dan clipboard paste-to-upload.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card group border-2 border-ink bg-canvas flex flex-col">
+          <div class="project-media aspect-[16/10] bg-ink overflow-hidden border-b-2 border-ink relative">
+            <svg viewBox="0 0 640 400" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+              <rect width="640" height="400" fill="#0A0A0A"/>
+              <g stroke="#404040" stroke-width="1">
+                <line x1="60" y1="80" x2="580" y2="80"/>
+                <line x1="60" y1="200" x2="580" y2="200"/>
+                <line x1="60" y1="320" x2="580" y2="320"/>
+                <line x1="320" y1="40" x2="320" y2="360"/>
+              </g>
+              <polyline points="240,290 210,210 190,145 175,95" fill="none" stroke="#EBEBEB" stroke-width="2"/>
+              <polyline points="275,280 265,190 260,120 258,70" fill="none" stroke="#EBEBEB" stroke-width="2"/>
+              <polyline points="315,280 320,185 325,115 328,65" fill="none" stroke="#E11D48" stroke-width="3"/>
+              <polyline points="355,285 375,205 390,145 402,100" fill="none" stroke="#EBEBEB" stroke-width="2"/>
+              <polyline points="215,305 165,260 130,225" fill="none" stroke="#EBEBEB" stroke-width="2"/>
+              <circle cx="240" cy="290" r="5" fill="#E11D48"/>
+              <circle cx="175" cy="95" r="5" fill="#EBEBEB"/>
+              <circle cx="258" cy="70" r="5" fill="#EBEBEB"/>
+              <circle cx="328" cy="65" r="6" fill="#E11D48"/>
+              <circle cx="402" cy="100" r="5" fill="#EBEBEB"/>
+              <circle cx="130" cy="225" r="5" fill="#EBEBEB"/>
+              <text x="44" y="48" fill="#E11D48" font-family="monospace" font-size="12" font-weight="bold">MEDIAPIPE HANDS - 21 LANDMARKS</text>
+              <text x="44" y="372" fill="#A3A3A3" font-family="monospace" font-size="12">FPS: 60.0 | LATENCY: 11ms | CONFIDENCE: 0.98</text>
+            </svg>
+          </div>
+          <div class="p-7 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs font-bold text-muted mb-3">
+                <span class="text-accent uppercase">04 &mdash; COMPUTER VISION</span>
+                <span>PYTHON &bull; MEDIAPIPE</span>
+              </div>
+              <h3 class="font-impact text-3xl uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+                Hand-Tracking &amp; Sentiment Pipeline
+              </h3>
+              <p class="mt-3 text-sm text-muted font-medium leading-relaxed">
+                Aplikasi interaktif pelacakan gerakan tangan real-time berbasis browser menggunakan MediaPipe Hands serta analisis sentimen publik berskala ribuan data.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak" class="bg-[#050505] text-canvas scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+      <div>
+        <p class="font-impact text-4xl uppercase tracking-wide">Muhammad Ikhsan Hidayat</p>
+        <p class="font-mono text-xs text-neutral-400 mt-2">SURAKARTA, JAWA TENGAH &mdash; INDONESIA</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 font-mono text-xs font-bold uppercase tracking-wider">
+        <a href="mailto:email@domain.com" class="px-5 py-3 bg-white text-black hover:bg-neutral-200 transition-colors">
+          Email &nearr;
+        </a>
+        <a href="#" class="px-5 py-3 border-2 border-neutral-600 text-white hover:border-white transition-colors">
+          GitHub &nearr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ellen Clean Loop Canvas Chroma Key
+    const ellenVideo = document.getElementById('ellenVideo');
+    const ellenCanvas = document.getElementById('ellenCanvas');
+    const ellenCtx = ellenCanvas.getContext('2d', { willReadFrequently: true });
+
+    const tolerance = 85;
+    const smoothness = 34;
+    let keyColor = null;
+
+    function renderEllen() {
+      if (ellenVideo.readyState >= 2 && ellenVideo.videoWidth > 0) {
+        const w = ellenVideo.videoWidth;
+        const h = ellenVideo.videoHeight;
+
+        if (ellenCanvas.width !== w || ellenCanvas.height !== h) {
+          ellenCanvas.width = w;
+          ellenCanvas.height = h;
+        }
+
+        ellenCtx.drawImage(ellenVideo, 0, 0, w, h);
+        const frame = ellenCtx.getImageData(0, 0, w, h);
+        const data = frame.data;
+
+        if (!keyColor) {
+          keyColor = { r: data[0], g: data[1], b: data[2] };
+        }
+
+        const kr = keyColor.r;
+        const kg = keyColor.g;
+        const kb = keyColor.b;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+
+          const dist = Math.sqrt(
+            (r - kr) * (r - kr) +
+            (g - kg) * (g - kg) +
+            (b - kb) * (b - kb)
+          );
+
+          if (dist < tolerance) {
+            data[i + 3] = 0;
+          } else if (dist < tolerance + smoothness) {
+            data[i + 3] = ((dist - tolerance) / smoothness) * 255;
+          }
+        }
+
+        ellenCtx.putImageData(frame, 0, 0);
+      }
+      requestAnimationFrame(renderEllen);
+    }
+
+    ellenVideo.addEventListener('loadeddata', () => {
+      ellenVideo.play().catch(() => {});
+      renderEllen();
+    });
+
+    if (ellenVideo.readyState >= 2) {
+      ellenVideo.play().catch(() => {});
+      renderEllen();
+    }
+
+    // Portfolio Interactions & Scroll
+    const heroPhotoBox = document.getElementById('hero-photo-box');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['skill', 'porto', 'kontak'];
+    let ticking = false;
+
+    const musicToggle = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    const bgMusic = document.getElementById('bg-music');
+    let isPlaying = false;
+
+    musicToggle.addEventListener('click', () => {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicIcon.src = 'musik_on.png';
+          musicIcon.classList.add('vinyl-spin');
+          musicToggle.classList.remove('ring-neutral-700');
+          musicToggle.classList.add('ring-white');
+        }).catch(() => {
+          isPlaying = false;
+        });
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        musicIcon.src = 'musik_off.png';
+        musicIcon.classList.remove('vinyl-spin');
+        musicToggle.classList.remove('ring-white');
+        musicToggle.classList.add('ring-neutral-700');
+      }
+    });
+
+    function setActiveNav(id) {
+      navLinks.forEach((link) => {
+        if (link.dataset.nav === id) {
+          link.className = 'nav-link px-5 py-1.5 rounded-full bg-white text-black font-bold transition-all';
+        } else {
+          link.className = 'nav-link px-5 py-1.5 rounded-full text-neutral-400 hover:text-white transition-all';
+        }
+      });
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => setActiveNav(link.dataset.nav));
+    });
+
+    function onScroll() {
+      const y = window.scrollY;
+
+      if (heroPhotoBox && y < 1000) {
+        const shiftX = y * -0.25;
+        heroPhotoBox.style.transform = `translate3d(${shiftX}px, 0, 0)`;
+      }
+
+      const scrollPos = y + 220;
+      if (window.innerHeight + y >= document.body.offsetHeight - 40) {
+        setActiveNav('kontak');
+      } else {
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && scrollPos >= el.offsetTop && scrollPos < el.offsetTop + el.offsetHeight) {
+            setActiveNav(id);
+            break;
+          }
+        }
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(onScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
