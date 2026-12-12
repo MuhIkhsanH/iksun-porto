@@ -3,13 +3,19 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = process.env.PORT || 3000;
-const PUBLIC_DIR = path.join(__dirname, "public");
+
+const CANDIDATE_DIRS = [
+    path.join(__dirname, "public"),
+    path.join(process.cwd(), "public"),
+    __dirname,
+    process.cwd()
+];
 
 const mimeTypes = {
-    ".html": "text/html",
-    ".css": "text/css",
-    ".js": "application/javascript",
-    ".json": "application/json",
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
     ".png": "image/png",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
@@ -25,14 +31,16 @@ const mimeTypes = {
 function resolveFilePath(urlPath) {
     const cleanRel = urlPath.replace(/^\/+/, "");
 
-    const publicCandidate = path.join(PUBLIC_DIR, cleanRel);
-    if (publicCandidate.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(publicCandidate)) {
-        return publicCandidate;
-    }
+    for (const baseDir of CANDIDATE_DIRS) {
+        const resolvedBase = path.resolve(baseDir);
+        const candidate = path.resolve(resolvedBase, cleanRel);
 
-    const rootCandidate = path.join(__dirname, cleanRel);
-    if (rootCandidate.startsWith(__dirname + path.sep) && fs.existsSync(rootCandidate)) {
-        return rootCandidate;
+        if (
+            (candidate === resolvedBase || candidate.startsWith(resolvedBase + path.sep)) &&
+            fs.existsSync(candidate)
+        ) {
+            return candidate;
+        }
     }
 
     return null;

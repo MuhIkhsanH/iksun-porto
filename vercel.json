@@ -1,6 +1,7 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/porto.html" },
-    { "source": "/(.*)", "destination": "/$1" }
-  ]
+  "functions": {
+    "server.js": {
+      "includeFiles": "public/**"
+    }
+  }
 }
