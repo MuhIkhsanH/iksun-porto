@@ -1,7 +1,18 @@
 {
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/server.js"
+    }
+  ],
   "functions": {
     "server.js": {
-      "includeFiles": "public/**"
+      "includeFiles": [
+        "public/**",
+        "*.html",
+        "*.png",
+        "*.mp4"
+      ]
     }
   }
 }
