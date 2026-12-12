@@ -1,9 +1,9 @@
-
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+const PUBLIC_DIR = path.join(__dirname, "public");
 
 const mimeTypes = {
     ".html": "text/html",
@@ -22,23 +22,38 @@ const mimeTypes = {
     ".wav": "audio/wav"
 };
 
+function resolveFilePath(urlPath) {
+    const cleanRel = urlPath.replace(/^\/+/, "");
+
+    const publicCandidate = path.join(PUBLIC_DIR, cleanRel);
+    if (publicCandidate.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(publicCandidate)) {
+        return publicCandidate;
+    }
+
+    const rootCandidate = path.join(__dirname, cleanRel);
+    if (rootCandidate.startsWith(__dirname + path.sep) && fs.existsSync(rootCandidate)) {
+        return rootCandidate;
+    }
+
+    return null;
+}
+
 const server = http.createServer((req, res) => {
-    let urlPath = decodeURIComponent(req.url.split("?")[0]);
+    let urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
 
     if (urlPath === "/") {
         urlPath = "/porto.html";
     }
 
-    const filePath = path.join(__dirname, urlPath);
-
-    if (!filePath.startsWith(__dirname + path.sep)) {
-        res.writeHead(403);
-        return res.end("Forbidden");
+    const filePath = resolveFilePath(urlPath);
+    if (!filePath) {
+        res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+        return res.end("File tidak ditemukan");
     }
 
     fs.stat(filePath, (err, stats) => {
         if (err || !stats.isFile()) {
-            res.writeHead(404);
+            res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
             return res.end("File tidak ditemukan");
         }
 
@@ -46,13 +61,18 @@ const server = http.createServer((req, res) => {
         const contentType = mimeTypes[ext] || "application/octet-stream";
 
         res.writeHead(200, {
-            "Content-Type": contentType
+            "Content-Type": contentType,
+            "Accept-Ranges": "bytes"
         });
 
         fs.createReadStream(filePath).pipe(res);
     });
 });
 
-server.listen(PORT, () => {
-    console.log(`Server berjalan: http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    server.listen(PORT, () => {
+        console.log(`Server berjalan: http://localhost:${PORT}`);
+    });
+}
+
+module.exports = server;
